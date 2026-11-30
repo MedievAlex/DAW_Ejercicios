@@ -1,0 +1,109 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\Api\MascotaController;
+
+// Primera ruta de nuestra API
+Route::get('/saludo', function () {
+    return 'Hola, esta es mi primera API con Laravel.';
+});
+
+// Primeras rutas de prueba
+Route::get('/bienvenida', function () {
+    return 'Bienvenidos a la API de mascotas.';
+});
+
+Route::get('/informacion', function () {
+    return 'API desarrollada con Laravel 12.';
+});
+
+// MASCOTAS
+Route::get('/mascota', function () {
+    return response()->json([
+        'nombre' => 'Luna',
+        'especie' => 'Perro',
+        'edad' => 3
+    ]);
+});
+
+/*
+Route::get('/mascotas', function () {
+    return response()->json([
+        [
+            'id' => 1,
+            'nombre' => 'Luna',
+            'especie' => 'Perro',
+            'edad' => 3
+        ],
+        [
+            'id' => 2,
+            'nombre' => 'Michi',
+            'especie' => 'Gato',
+            'edad' => 5
+        ],
+        [
+            'id' => 3,
+            'nombre' => 'Nala',
+            'especie' => 'Conejo',
+            'edad' => 2
+        ]
+    ]);
+});
+
+Route::get('/mascota/{id}', function ($id) {
+    return response()->json([
+        'mensaje' => 'Has solicitado una mascota.',
+        'id' => $id
+    ]);
+});
+*/
+
+Route::get('/mascotas', [MascotaController::class, 'index']);
+
+Route::get('/mascota/{id}', [MascotaController::class, 'show']);
+
+// PROPIETARIOS
+Route::get('/propietario', function () {
+    return response()->json([
+        'id' => 1,
+        'nombre' => 'Ana',
+        'apellidos' => 'García',
+        'email' => 'GarcíaAna@gmail.com'
+    ]);
+});
+
+Route::get('/propietarios', function () {
+    return response()->json([
+        [
+            'id' => 1,
+            'nombre' => 'Ana',
+            'apellidos' => 'García',
+            'email' => 'GarcíaAna@gmail.com'
+        ],
+        [
+            'id' => 2,
+            'nombre' => 'Maria',
+            'apellidos' => 'Perez',
+            'email' => 'PerezMaria@gmail.com'
+        ],
+        [
+            'id' => 3,
+            'nombre' => 'Juan',
+            'apellidos' => 'Marcos',
+            'email' => 'MarcosJuan@gmail.com'
+        ]
+    ]);
+});
+
+Route::get('/propietario/{id}', function ($id) {
+    return response()->json([
+        'mensaje' => 'Has solicitado un propietario',
+        'id' => $id
+    ]);
+});
+
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
