@@ -64,6 +64,12 @@ Route::get('/mascotas', [MascotaController::class, 'index']);
 
 Route::get('/mascota/{id}', [MascotaController::class, 'show']);
 
+Route::post('/mascota', [MascotaController::class, 'store']);
+
+Route::put('/mascota/{id}', [MascotaController::class, 'update']);
+
+Route::delete('/mascota/{id}', [MascotaController::class, 'destroy']);
+
 // PROPIETARIOS
 Route::get('/propietario', function () {
     return response()->json([

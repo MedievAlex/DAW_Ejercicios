@@ -1,0 +1,12 @@
+cmd carpeta laravel nev nombre
+generar nombre de la base de datos
+.env agregar conexión a la base de datos (antiguo conexión)
+php artisan configuration clear
+php artisan modelo
+rellenar el modelo dentro de app/Models
+rellenar la migración
+hacer la migración
+php artisan make controlador
+app/http/api/modelControler
+
+php artisan serve para encender el servidor
