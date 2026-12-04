@@ -1,7 +1,22 @@
-cmd carpeta laravel nev nombre
-generar nombre de la base de datos
-.env agregar conexión a la base de datos (antiguo conexión)
-php artisan configuration clear
+
+-En la terminal, en la carpeta donde se quiere crear:
+	laravel new nombreProyecto
+
+-En MyAdmin:
+	CREATE DATABASE proyectoDB;
+
+-En el archivo .env agregar conexión a la base de datos:
+	DB_CONNECTION=mysql
+	DB_HOST=127.0.0.1
+	DB_PORT=3306
+	DB_DATABASE=proyectoDB
+	DB_USERNAME=root
+	DB_PASSWORD=
+
+-En la terminal para asegurar que no queda ningún residuo:
+	php artisan config:clear
+	php artisan install:api
+
 php artisan modelo
 rellenar el modelo dentro de app/Models
 rellenar la migración
