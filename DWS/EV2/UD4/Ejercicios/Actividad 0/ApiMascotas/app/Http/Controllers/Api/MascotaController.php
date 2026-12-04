@@ -30,12 +30,16 @@ class MascotaController extends Controller
     // Registrar una nueva mascota
     public function store(Request $request)
     {
-        $mascota = Mascota::create([
-            'nombre' => $request->nombre,
-            'especie' => $request->especie,
-            'raza' => $request->raza,
-            'edad' => $request->edad
+        // Validar los datos recibidos
+        $datos = $request->validate([
+            'nombre' => 'required|string|max:100',
+            'especie' => 'required|in:Perro,Gato,Conejo,Otro',
+            'raza' => 'nullable|string|max:100',
+            'edad' => 'required|integer|min:0|max:100'
         ]);
+
+        // Crear la mascota con los datos validados
+        $mascota = Mascota::create($datos);
         return response()->json([
             'mensaje' => 'Mascota registrada correctamente',
             'mascota' => $mascota
@@ -43,7 +47,7 @@ class MascotaController extends Controller
     }
 
     // Modificar una mascota
-    public function update(Request $request, int $id)
+    public function update(Request $request, $id)
     {
         $mascota = Mascota::find($id);
         if ($mascota == null) {
@@ -52,13 +56,15 @@ class MascotaController extends Controller
             ], 404);
         }
 
-        $mascota->update([
-            'nombre' => $request->nombre,
-            'especie' => $request->especie,
-            'raza' => $request->raza,
-            'edad' => $request->edad
+        // Validar los datos recibidos
+        $datos = $request->validate([
+            'nombre' => 'required|string|max:100',
+            'especie' => 'required|in:Perro,Gato,Conejo,Otro',
+            'raza' => 'nullable|string|max:100',
+            'edad' => 'required|integer|min:0|max:100'
         ]);
 
+        $mascota->update($datos);
         return response()->json([
             'mensaje' => 'Mascota modificada correctamente',
             'mascota' => $mascota
@@ -74,7 +80,7 @@ class MascotaController extends Controller
                 'mensaje' => 'Mascota no encontrada'
             ], 404);
         }
-        
+
         $mascota->delete();
         return response()->json([
             'mensaje' => 'Mascota eliminada correctamente'

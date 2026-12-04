@@ -5,11 +5,6 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Api\MascotaController;
 
-// Primera ruta de nuestra API
-Route::get('/saludo', function () {
-    return 'Hola, esta es mi primera API con Laravel.';
-});
-
 // Primeras rutas de prueba
 Route::get('/bienvenida', function () {
     return 'Bienvenidos a la API de mascotas.';
@@ -20,6 +15,17 @@ Route::get('/informacion', function () {
 });
 
 // MASCOTAS
+Route::get('/mascotas', [MascotaController::class, 'index']);
+
+Route::get('/mascota/{id}', [MascotaController::class, 'show']);
+
+Route::post('/mascota', [MascotaController::class, 'store']);
+
+Route::put('/mascota/{id}', [MascotaController::class, 'update']);
+
+Route::delete('/mascota/{id}', [MascotaController::class, 'destroy']);
+
+/*
 Route::get('/mascota', function () {
     return response()->json([
         'nombre' => 'Luna',
@@ -28,7 +34,6 @@ Route::get('/mascota', function () {
     ]);
 });
 
-/*
 Route::get('/mascotas', function () {
     return response()->json([
         [
@@ -60,17 +65,18 @@ Route::get('/mascota/{id}', function ($id) {
 });
 */
 
-Route::get('/mascotas', [MascotaController::class, 'index']);
-
-Route::get('/mascota/{id}', [MascotaController::class, 'show']);
-
-Route::post('/mascota', [MascotaController::class, 'store']);
-
-Route::put('/mascota/{id}', [MascotaController::class, 'update']);
-
-Route::delete('/mascota/{id}', [MascotaController::class, 'destroy']);
-
 // PROPIETARIOS
+/*Route::get('/propietarios', [PropietarioController::class, 'index']);
+
+Route::get('/propietario/{id}', [PropietarioController::class, 'show']);
+
+Route::post('/propietario', [PropietarioController::class, 'store']);
+
+Route::put('/propietario/{id}', [PropietarioController::class, 'update']);
+
+Route::delete('/propietario/{id}', [PropietarioController::class, 'destroy']);
+*/
+/*
 Route::get('/propietario', function () {
     return response()->json([
         'id' => 1,
@@ -113,3 +119,4 @@ Route::get('/propietario/{id}', function ($id) {
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+*/
