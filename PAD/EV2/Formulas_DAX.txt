@@ -2,3 +2,5 @@ totalReproducciones = COUNTROWS('Transformar archivo de ejemplo')
 totalAleatorias = CALCULATE( [totalReproducciones], 'Transformar archivo de ejemplo'[shuffle] = TRUE())
 
 porcentajeAleatorias = DIVIDE([totalAleatorias], [totalReproducciones])
+
+totalcANCIONES = DISTINCTCOUNT('Transformar archivo de ejemplo')
