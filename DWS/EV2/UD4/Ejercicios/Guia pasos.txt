@@ -15,9 +15,13 @@
 
 -En la terminal para asegurar que no queda ningún residuo:
 	php artisan config:clear
-	php artisan install:api
 
-php artisan modelo
+-Crea el archivo de las rutas:
+	php artisan install:nombreModelo
+
+-Genera todo lo correspondiente a un modelo (Archivo de modelo, factoria, seeder, controlador...)
+	php artisan make:model nombreModelo -a
+
 rellenar el modelo dentro de app/Models
 rellenar la migración
 hacer la migración
