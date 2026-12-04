@@ -10,3 +10,4 @@ php artisan make controlador
 app/http/api/modelControler
 
 php artisan serve para encender el servidor
+encender 
