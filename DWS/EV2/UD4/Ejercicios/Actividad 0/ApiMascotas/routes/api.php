@@ -15,15 +15,15 @@ Route::get('/informacion', function () {
 });
 
 // MASCOTAS
-Route::get('/mascotas', [MascotaController::class, 'index']);
+Route::get('/mascotas', [MascotaController::class, 'index']); // GET http://localhost:8000/api/mascotas
 
-Route::get('/mascota/{id}', [MascotaController::class, 'show']);
+Route::get('/mascota/{id}', [MascotaController::class, 'show']); // GET http://localhost:8000/api/mascota/4
 
-Route::post('/mascota', [MascotaController::class, 'store']);
+Route::post('/mascota', [MascotaController::class, 'store']); // POST http://localhost:8000/api/mascota
 
-Route::put('/mascota/{id}', [MascotaController::class, 'update']);
+Route::put('/mascota/{id}', [MascotaController::class, 'update']); // PUT http://localhost:8000/api/mascota/5
 
-Route::delete('/mascota/{id}', [MascotaController::class, 'destroy']);
+Route::delete('/mascota/{id}', [MascotaController::class, 'destroy']); // DELETE http://localhost:8000/api/mascota/4
 
 /*
 Route::get('/mascota', function () {
