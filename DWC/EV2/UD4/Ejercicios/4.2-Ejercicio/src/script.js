@@ -2,29 +2,28 @@ let url_servidor = "http://localhost:3000";
 
 const username = document.getElementById("username");
 const password = document.getElementById("password");
-const estado = document.getElementById("estado");
-const debugCookie = document.getElementById("debugCookie");
-const listaPeliculas = document.getElementById("listaPeliculas");
 
 btnLogin.addEventListener("click", function (event) {
-    iniciarSesionCookie();
+    iniciarSesion();
 });
 
-btnPerfil.addEventListener("click", function (event) {
-    mostrarPerfil();
-});
+// [ INICIAR SESIÓN: usando POST ]
+async function iniciarSesion() {
+    let url = url_servidor + "/login";
+    let data = [{
+        "username": username,
+        "password": password
+    }];
+    // username, password
 
-// [ INICIAR SESIÓN ]
-async function iniciarSesionCookie() {
-    let url = url_servidor + "?action=login&user=user123";
+    let response = await fetch(url, { // Peticion al servidor
+        method: "POST", // Metodo de peticion
+        headers: { "Content-type": "aplication/json" },
+        body: JSON.stringify(data) // Contenido
+    });
 
-    let resp = await fetch(url);
-    let data = await resp.json();
-
-    estado.textContent = data.mensaje + ".";
-    listaPeliculas.innerHTML = "";
-
-    debugCookie.textContent = Cookies.get("cine_session");
+    const result = await response.json();
+    return result;
 }
 
 // [ MOSTRAR PERFIL ]
