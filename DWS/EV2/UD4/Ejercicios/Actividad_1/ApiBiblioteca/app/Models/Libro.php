@@ -7,6 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Libro extends Model
 {
-    /** @use HasFactory<\Database\Factories\LibroFactory> */
-    use HasFactory;
+    // Campos que se pueden asignar de forma masiva
+    protected $fillable = [
+        'id',
+        'titulo',
+        'autor',
+        'genero',
+        'aino_publicacion',
+        'isbn',
+        'disponible',
+        'created_at',
+        'update_at'
+    ];
 }

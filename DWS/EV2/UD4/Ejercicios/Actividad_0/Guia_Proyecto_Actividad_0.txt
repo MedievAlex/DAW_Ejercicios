@@ -1,5 +1,5 @@
 
-[ GUIA DE CREACION DE PROYECTO ACTIVIDAD 1 ]
+[ GUIA DE CREACION DE PROYECTO ACTIVIDAD 0 ]
 
 - En la terminal, en la carpeta donde se quiere crear:
 	laravel new ApiMascotas

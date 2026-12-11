@@ -56,6 +56,8 @@
 
 	<?php
 		namespace App\Models;
+
+		use Illuminate\Database\Eloquent\Factories\HasFactory;
 		use Illuminate\Database\Eloquent\Model;
 		
 		class Libro extends Model
@@ -99,9 +101,9 @@
 					$table->string('genero', 50); // Obligatorio
 					$table->unsignedInteger('aino_publicacion', 100); // Obligatorio
 					$table->string('isbn', 20)->unique(); // Unico
-					$table->boolean('disponible', 100)->default(true); // Por defecto TRUE
-					$table->timestamps('created_at', 100); // Automatico
-					$table->timestamps('update_at', 100); // Automatico
+					$table->boolean('disponible')->default(true); // Por defecto TRUE
+					$table->timestamps('created_at'); // Automatico
+					$table->timestamps('update_at'); // Automatico
 				});
 			}
 			
@@ -110,11 +112,12 @@
 			{
 				Schema::dropIfExists('libros');
 			}
-		}
+		};
 	?>
 
 - Realizar la Migracion:
 	php artisan migrate
+	php artisan migrate:refresh
 
 - Completar el Controller:
 	|-> [app]
