@@ -8,6 +8,8 @@
 	[intro]
 	claude_code
 
+- Moverse a la carpeta del nuevo proyecto generado:
+
 - Encender XAMP:
 	Activar Apache
 	Activar MySQL
@@ -23,22 +25,72 @@
 	DB_USERNAME=root
 	DB_PASSWORD=
 
--En la terminal para asegurar que no queda ningún residuo:
+- En la terminal para asegurar que no queda ningún residuo:
 	php artisan config:clear
 
--Crea el archivo de las rutas:
-	php artisan install:nombreModelo
-
--Genera todo lo correspondiente a un modelo (Archivo de modelo, factoria, seeder, controlador...)
+- Genera todo lo correspondiente a un Modelo (Archivo de modelo, factoria, seeder, controlador...)
 	php artisan make:model nombreModelo -a
 
-rellenar el modelo dentro de app/Models
+	Crea lo siguiente:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> nombreModeloController.php
+	|
+	|---> [Models]
+	|-----> nombreModelo.php
+	|
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_nombreModelo_table.php
+	|
+	|---> [seeders]
+	|-----> nombreModeloSeeder.php
+	
+- Completar el Modelo:
+	|-> [app]
+	|---> [Models]
+	|-----> nombreModelo.php
 
-rellenar la migración
-hacer la migración
+		namespace App\Models;
+		use Illuminate\Database\Eloquent\Model;
+		
+		class NombreModelo extends Model
+		{
+			// Campos que se pueden asignar de forma masiva
+			protected $fillable = [
+			'nombreModelo'
+			];
+		}
 
-php artisan make controlador
-app/http/api/modelControler
+- Rellenar la Migración:
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_nombreModelo_table.php
+	
+	public function up(): void
+	{
+		Schema::create('nombreModelo', function (Blueprint $table) {
+			$table->id();
+			$table->string('nombreModelo', 100)
+		});
+	}
 
--Poner en marcha el servidor:
+- Realizar la Migracion:
+	php artisan migrate
+
+- Completar el Controller:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> nombreModeloController.php
+
+- Activar las rutas de API:
+	php artisan install:api
+
+	Crea lo siguiente:
+	|-> [routes]
+	|---> api.php
+
+- Poner en marcha el servidor:
 	php artisan serve
