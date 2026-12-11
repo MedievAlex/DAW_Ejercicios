@@ -23,10 +23,12 @@
 	php artisan make:model nombreModelo -a
 
 rellenar el modelo dentro de app/Models
+
 rellenar la migración
 hacer la migración
+
 php artisan make controlador
 app/http/api/modelControler
 
-php artisan serve para encender el servidor
-encender 
+-Poner en marcha el servidor:
+php artisan serve
