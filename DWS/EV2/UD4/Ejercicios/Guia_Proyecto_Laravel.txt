@@ -31,28 +31,28 @@
 	php artisan config:clear
 
 - Genera todo lo correspondiente a un Modelo (Archivo de modelo, factoria, seeder, controlador...)
-	php artisan make:model nombreModelo -a
+	php artisan make:model NombreModelo -a
 
 	Crea lo siguiente:
 	|-> [app]
 	|---> [Http]
 	|-----> [Controllers]
-	|-------> nombreModeloController.php
+	|-------> NombreModeloController.php
 	|
 	|---> [Models]
-	|-----> nombreModelo.php
+	|-----> NombreModelo.php
 	|
 	|-> [database]
 	|---> [migrations]
-	|-----> año_mes_dia_id_create_nombreModelo_table.php
+	|-----> año_mes_dia_id_create_nombreModelos_table.php
 	|
 	|---> [seeders]
-	|-----> nombreModeloSeeder.php
+	|-----> NombreModeloSeeder.php
 	
 - Completar el Modelo:
 	|-> [app]
 	|---> [Models]
-	|-----> nombreModelo.php
+	|-----> NombreModelo.php
 
 		namespace App\Models;
 		use Illuminate\Database\Eloquent\Model;
@@ -68,13 +68,15 @@
 - Rellenar la Migración:
 	|-> [database]
 	|---> [migrations]
-	|-----> año_mes_dia_id_create_nombreModelo_table.php
+	|-----> año_mes_dia_id_create_nombreModelos_table.php
+
+	Página de interes: https://laravel.com/php/docs/4.2/schema
 	
 	public function up(): void
 	{
-		Schema::create('nombreModelo', function (Blueprint $table) {
-			$table->id();
-			$table->string('nombreModelo', 100)
+		Schema::create('nombreModelos', function (Blueprint $table) {
+			$table->increments('id');
+			$table->string('nombre', 100);
 		});
 	}
 
@@ -85,7 +87,7 @@
 	|-> [app]
 	|---> [Http]
 	|-----> [Controllers]
-	|-------> nombreModeloController.php
+	|-------> NombreModeloController.php
 
 - Activar las rutas de API:
 	php artisan install:api

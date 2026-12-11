@@ -1,0 +1,115 @@
+
+[ GUIA DE CREACION DE PROYECTO ACTIVIDAD 1 ]
+
+- En la terminal, en la carpeta donde se quiere crear:
+	laravel new ApiBiblioteca
+	[intro]
+	[intro]
+
+	[intro]
+	[intro]
+	claude_code
+
+- Moverse a la carpeta del nuevo proyecto generado.
+
+- Encender XAMP:
+	Activar Apache
+	Activar MySQL
+
+- En MyAdmin:
+	CREATE DATABASE api_biblioteca;
+
+- En el archivo .env agregar conexión a la base de datos:
+	DB_CONNECTION=mysql
+	DB_HOST=127.0.0.1
+	DB_PORT=3306
+	DB_DATABASE=api_biblioteca
+	DB_USERNAME=root
+	DB_PASSWORD=
+
+- En la terminal para asegurar que no queda ningún residuo:
+	php artisan config:clear
+
+- Genera todo lo correspondiente a un Modelo (Archivo de modelo, factoria, seeder, controlador...)
+	php artisan make:model Libro -a
+
+	Crea lo siguiente:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> LibroController.php
+	|
+	|---> [Models]
+	|-----> Libro.php
+	|
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_libros_table.php
+	|
+	|---> [seeders]
+	|-----> LibroSeeder.php
+	
+- Completar el Modelo:
+	|-> [app]
+	|---> [Models]
+	|-----> Libro.php
+
+		namespace App\Models;
+		use Illuminate\Database\Eloquent\Model;
+		
+		class Libro extends Model
+		{
+			// Campos que se pueden asignar de forma masiva
+			protected $fillable = [
+			'id',
+			'titulo',
+			'autor',
+			'genero',
+			'aino_publicacion',
+			'isbn',
+			'disponible',
+			'created_at',
+			'update_at'
+			];
+		}
+
+- Rellenar la Migración:
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_libros_table.php
+
+	Página de interes: https://laravel.com/php/docs/4.2/schema
+	
+	public function up(): void
+	{
+		Schema::create('libros', function (Blueprint $table) {
+			$table->increments('id'); // Clave primaria y autoincremental
+			$table->string('titulo', 150); // Obligatorio
+			$table->string('autor', 100); // Obligatorio
+			$table->string('genero', 50); // Obligatorio
+			$table->unsignedInteger('aino_publicacion', 100); // Obligatorio
+			$table->string('isbn', 20)->unique(); // Unico
+			$table->boolean('disponible', 100)->default(true); // Por defecto TRUE
+			$table->timestamps('created_at', 100); // Automatico
+			$table->timestamps('update_at', 100); // Automatico
+		});
+	}
+
+- Realizar la Migracion:
+	php artisan migrate
+
+- Completar el Controller:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> nombreModeloController.php
+
+- Activar las rutas de API:
+	php artisan install:api
+
+	Crea lo siguiente:
+	|-> [routes]
+	|---> api.php
+
+- Poner en marcha el servidor:
+	php artisan serve
