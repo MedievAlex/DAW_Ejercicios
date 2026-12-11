@@ -1,4 +1,6 @@
 
+[ GUIA DE CREACION DE PROYECTO LARAVEL ]
+
 - En la terminal, en la carpeta donde se quiere crear:
 	laravel new nombreProyecto
 	[intro]
