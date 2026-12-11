@@ -4,3 +4,5 @@ totalAleatorias = CALCULATE( [totalReproducciones], 'Transformar archivo de ejem
 porcentajeAleatorias = DIVIDE([totalAleatorias], [totalReproducciones])
 
 totalcANCIONES = DISTINCTCOUNT('Transformar archivo de ejemplo')
+
+min_tot_esc = CALCULATE('Spotify_Historial'[ms_played]*60000)
