@@ -1,0 +1,234 @@
+
+[ GUIA DE CREACION DE PROYECTO ACTIVIDAD 1 ]
+
+- En la terminal, en la carpeta donde se quiere crear:
+	laravel new ApiMascotas
+	[intro]
+	[intro]
+
+	[intro]
+	[intro]
+	claude_code
+
+- Moverse a la carpeta del nuevo proyecto generado.
+
+- Encender XAMP:
+	Activar Apache
+	Activar MySQL
+
+- En MyAdmin:
+	CREATE DATABASE api_mascotas;
+
+- En el archivo .env agregar conexión a la base de datos:
+	DB_CONNECTION=mysql
+	DB_HOST=127.0.0.1
+	DB_PORT=3306
+	DB_DATABASE=api_mascotas
+	DB_USERNAME=root
+	DB_PASSWORD=
+
+- En la terminal para asegurar que no queda ningún residuo:
+	php artisan config:clear
+
+- Genera todo lo correspondiente a un Modelo (Archivo de modelo, factoria, seeder, controlador...)
+	php artisan make:model Mascota -a
+
+	Crea lo siguiente:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> MascotaController.php
+	|
+	|---> [Models]
+	|-----> Mascota.php
+	|
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_mascotas_table.php
+	|
+	|---> [seeders]
+	|-----> LibroSeeder.php
+	
+- Completar el Modelo:
+	|-> [app]
+	|---> [Models]
+	|-----> Mascota.php
+
+	<?php
+		namespace App\Models;
+
+		use Illuminate\Database\Eloquent\Model;
+
+		class Mascota extends Model
+		{
+			// Campos que se pueden asignar de forma masiva
+			protected $fillable = [
+				'nombre',
+				'especie',
+				'raza',
+				'edad'
+			];
+		}
+	?>
+
+- Rellenar la Migración:
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_libros_table.php
+
+	Página de interes: https://laravel.com/php/docs/4.2/schema
+	
+	<?php
+		use Illuminate\Database\Migrations\Migration;
+		use Illuminate\Database\Schema\Blueprint;
+		use Illuminate\Support\Facades\Schema;
+
+		return new class extends Migration
+		{
+			// CREATE TABLE
+			public function up(): void
+			{
+				Schema::create('mascotas', function (Blueprint $table) {
+					$table->id();
+					$table->string('nombre', 100);
+					$table->string('especie', 50);
+					$table->string('raza', 100)->nullable();
+					$table->unsignedInteger('edad');
+					$table->timestamps();
+				});
+			}
+
+			// DROP TABLE
+			public function down(): void
+			{
+				Schema::dropIfExists('mascotas');
+			}
+		};
+	?>
+
+- Realizar la Migracion:
+	php artisan migrate
+
+- Completar el Controller:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> nombreModeloController.php
+
+	<?php
+		namespace App\Http\Controllers\Api;
+
+		use App\Http\Controllers\Controller;
+		use App\Models\Mascota;
+		use Illuminate\Http\Request;
+
+		class MascotaController extends Controller
+		{
+			// Consultar todas las mascotas
+			public function index()
+			{
+				$mascotas = Mascota::all();
+				return response()->json($mascotas, 200);
+			}
+
+			// Consultar una mascota concreta
+			public function show(int $id)
+			{
+				$mascota = Mascota::find($id);
+				if ($mascota == null) {
+					return response()->json([
+						'mensaje' => 'Mascota no encontrada'
+					], 404);
+				}
+				return response()->json($mascota, 200);
+			}
+
+			// Registrar una nueva mascota
+			public function store(Request $request)
+			{
+				// Validar los datos recibidos
+				$datos = $request->validate([
+					'nombre' => 'required|string|max:100',
+					'especie' => 'required|in:Perro,Gato,Conejo,Otro',
+					'raza' => 'nullable|string|max:100',
+					'edad' => 'required|integer|min:0|max:100'
+				]);
+
+				// Crear la mascota con los datos validados
+				$mascota = Mascota::create($datos);
+				return response()->json([
+					'mensaje' => 'Mascota registrada correctamente',
+					'mascota' => $mascota
+				], 201);
+			}
+
+			// Modificar una mascota
+			public function update(Request $request, $id)
+			{
+				$mascota = Mascota::find($id);
+				if ($mascota == null) {
+					return response()->json([
+						'mensaje' => 'Mascota no encontrada'
+					], 404);
+				}
+
+				// Validar los datos recibidos
+				$datos = $request->validate([
+					'nombre' => 'required|string|max:100',
+					'especie' => 'required|in:Perro,Gato,Conejo,Otro',
+					'raza' => 'nullable|string|max:100',
+					'edad' => 'required|integer|min:0|max:100'
+				]);
+
+				$mascota->update($datos);
+				return response()->json([
+					'mensaje' => 'Mascota modificada correctamente',
+					'mascota' => $mascota
+				], 200);
+			}
+
+			// Eliminar una mascota
+			public function destroy(int $id)
+			{
+				$mascota = Mascota::find($id);
+				if ($mascota == null) {
+					return response()->json([
+						'mensaje' => 'Mascota no encontrada'
+					], 404);
+				}
+
+				$mascota->delete();
+				return response()->json([
+					'mensaje' => 'Mascota eliminada correctamente'
+				], 200);
+			}
+		}
+	?>
+
+- Activar las rutas de API y crear los endpoints:
+	php artisan install:api
+
+	Crea lo siguiente:
+	|-> [routes]
+	|---> api.php
+
+	<?php
+		use Illuminate\Http\Request;
+		use Illuminate\Support\Facades\Route;
+
+		use App\Http\Controllers\Api\MascotaController;
+
+		// MASCOTAS
+		Route::get('/mascotas', [MascotaController::class, 'index']); // GET http://localhost:8000/api/mascotas
+
+		Route::get('/mascota/{id}', [MascotaController::class, 'show']); // GET http://localhost:8000/api/mascota/4
+
+		Route::post('/mascota', [MascotaController::class, 'store']); // POST http://localhost:8000/api/mascota
+
+		Route::put('/mascota/{id}', [MascotaController::class, 'update']); // PUT http://localhost:8000/api/mascota/5
+
+		Route::delete('/mascota/{id}', [MascotaController::class, 'destroy']); // DELETE http://localhost:8000/api/mascota/4
+	?>
+
+- Poner en marcha el servidor:
+	php artisan serve
