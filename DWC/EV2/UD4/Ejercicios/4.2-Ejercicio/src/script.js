@@ -49,6 +49,6 @@ async function mostrarPerfil() {
     });
 
     // window.location.href = "URL"; Redirige al URL 
-    // window.location.replace(URL"); Redirige al URL 
+    // window.location.replace("URL"); Redirige al URL 
 
 }
