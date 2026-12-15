@@ -19,6 +19,7 @@ async function iniciarSesion() {
     let response = await fetch(url, { // Peticion al servidor
         method: "POST", // Metodo de peticion
         headers: { "Content-type": "aplication/json" },
+        credentias: "include", // Obtiene la Cookie del navegador
         body: JSON.stringify(data) // Contenido
     });
 
@@ -46,4 +47,8 @@ async function mostrarPerfil() {
         li_pelicula.textContent = titulo;
         listaPeliculas.appendChild(li_pelicula);
     });
+
+    // window.location.href = "URL"; Redirige al URL 
+    // window.location.replace(URL"); Redirige al URL 
+
 }
