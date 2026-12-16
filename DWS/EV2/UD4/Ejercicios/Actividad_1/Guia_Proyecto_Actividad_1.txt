@@ -1,16 +1,20 @@
-
 [ GUIA DE CREACION DE PROYECTO ACTIVIDAD 1 ]
 
 - En la terminal, en la carpeta donde se quiere crear:
-	laravel new ApiBiblioteca
-	[intro]
-	[intro]
+	- Opción 1:
+		laravel new ApiBiblioteca
+		[intro]
+		[intro]
 
-	[intro]
-	[intro]
-	claude_code
+		[intro]
+		[intro]
+		claude_code
+
+	- Opción 2:
+	composer create-project laravel/laravel ApiBiblioteca 
 
 - Moverse a la carpeta del nuevo proyecto generado.
+	cd 
 
 - Encender XAMP:
 	Activar Apache

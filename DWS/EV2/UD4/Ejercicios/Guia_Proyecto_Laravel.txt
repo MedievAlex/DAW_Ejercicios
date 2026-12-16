@@ -1,14 +1,17 @@
-
 [ GUIA DE CREACION DE PROYECTO LARAVEL ]
 
 - En la terminal, en la carpeta donde se quiere crear:
-	laravel new nombreProyecto / composer create-project laravel/laravel nombreProyecto 
-	[intro]
-	[intro]
+	- Opción 1:
+		laravel new nombreProyecto
+		[intro]
+		[intro]
 
-	[intro]
-	[intro]
-	claude_code
+		[intro]
+		[intro]
+		claude_code
+
+	- Opción 2:
+	composer create-project laravel/laravel nombreProyecto 
 
 - Moverse a la carpeta del nuevo proyecto generado:
 
