@@ -1,6 +1,0 @@
-// 1. La guía de estilo: nuestras variables (antes de Bootstrap) 
-@import "variables";
-// 2. Bootstrap entero, ya con nuestros valores 
-@import "bootstrap/scss/bootstrap";
-// 3. Estilos propios que Bootstrap no tiene 
-@import "componentes";
