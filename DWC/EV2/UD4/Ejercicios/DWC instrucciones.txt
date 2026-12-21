@@ -1,0 +1,5 @@
+- crear proyecto 
+npm create vite@latest
+
+- poner en marcha el servidor
+npm run server

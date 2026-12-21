@@ -1,0 +1,182 @@
+[ GUIA DE CREACION DE PROYECTO LARAVEL ]
+
+- En la terminal, en la carpeta donde se quiere crear:
+	- Opción 1:
+		laravel new nombreProyecto
+		[intro]
+		[intro]
+
+		[intro]
+		[intro]
+		claude_code
+
+	- Opción 2:
+	composer create-project laravel/laravel nombreProyecto 
+
+- Moverse a la carpeta del nuevo proyecto generado:
+
+- Encender XAMP:
+	Activar Apache
+	Activar MySQL
+
+- En MyAdmin:
+	CREATE DATABASE proyectoDB;
+
+- En el archivo .env agregar conexión a la base de datos:
+	DB_CONNECTION=mysql
+	DB_HOST=127.0.0.1
+	DB_PORT=3306
+	DB_DATABASE=proyectoDB
+	DB_USERNAME=root
+	DB_PASSWORD=
+
+- En la terminal para asegurar que no queda ningún residuo:
+	php artisan config:clear
+
+- Genera todo lo correspondiente a un Modelo (Archivo de modelo, factoria, seeder, controlador...)
+	php artisan make:model NombreModelo -a
+
+	Crea lo siguiente:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> NombreModeloController.php
+	|
+	|---> [Models]
+	|-----> NombreModelo.php
+	|
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_nombreModelos_table.php
+	|
+	|---> [seeders]
+	|-----> NombreModeloSeeder.php
+	
+- Completar el Modelo:
+	|-> [app]
+	|---> [Models]
+	|-----> NombreModelo.php
+
+	<?php
+		namespace App\Models;
+		
+		use Illuminate\Database\Eloquent\Factories\HasFactory;
+		use Illuminate\Database\Eloquent\Model;
+		
+		class NombreModelo extends Model
+		{
+			// Campos que se pueden asignar de forma masiva
+			protected $fillable = [
+			'nombreModelo'
+			];
+		}
+	?>
+
+- Rellenar la Migración:
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_nombreModelos_table.php
+
+	Página de interes: https://laravel.com/php/docs/4.2/schema
+	
+	<?php
+		use Illuminate\Database\Migrations\Migration;
+		use Illuminate\Database\Schema\Blueprint;
+		use Illuminate\Support\Facades\Schema;
+
+		return new class extends Migration
+		{
+			// CREATE TABLE
+			public function up(): void
+			{
+				Schema::create('nombreModelos', function (Blueprint $table) {
+					$table->increments('id');
+					$table->string('nombre', 100);
+				});
+			}
+			
+			// DROP TABLE
+			public function down(): void
+			{
+				Schema::dropIfExists('nombreModelos');
+			}
+		}
+	?>
+
+- Realizar la Migracion:
+	php artisan migrate
+
+- Completar el Controller:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> NombreModeloController.php
+	
+	<?php
+		namespace App\Http\Controllers;
+
+		use App\Models\NombreModelo;
+		use App\Http\Requests\StoreNombreModeloRequest;
+		use App\Http\Requests\UpdateNombreModeloRequest;
+
+		class NombreModeloController extends Controller
+		{
+			// SHOW
+			public function index()
+			{
+				
+			}
+
+			// SHOW ONE
+			public function show(NombreModelo $NombreModelo)
+			{
+				
+			}
+
+			// CREATE
+			public function store(StoreNombreModeloRequest $request)
+			{
+				
+			}
+
+			// UPDATE
+			public function update(UpdateNombreModeloRequest $request, NombreModelo $NombreModelo)
+			{
+
+			}
+
+			// DELETE
+			public function destroy(NombreModelo $NombreModelo)
+			{
+				
+			}
+		}
+	?>
+
+- Activar las rutas de API:
+	php artisan install:api
+
+	Crea lo siguiente:
+	|-> [routes]
+	|---> api.php
+
+	<?php
+		use Illuminate\Http\Request;
+		use Illuminate\Support\Facades\Route;
+
+		use App\Http\Controllers\Api\NombreModeloController;
+
+		Route::get('/nombreModelos', [NombreModeloController::class, 'index']); // GET http://localhost:8000/api/nombreModelos
+
+		Route::get('/nombreModelo/{id}', [NombreModeloController::class, 'show']); // GET http://localhost:8000/api/nombreModelo/4
+
+		Route::post('/nombreModelo', [NombreModeloController::class, 'store']); // POST http://localhost:8000/api/nombreModelo
+
+		Route::put('/nombreModelo/{id}', [NombreModeloController::class, 'update']); // PUT http://localhost:8000/api/nombreModelo/5
+
+		Route::delete('/nombreModelo/{id}', [NombreModeloController::class, 'destroy']); // DELETE http://localhost:8000/api/nombreModelo/4
+
+	?>
+
+- Poner en marcha el servidor:
+	php artisan serve

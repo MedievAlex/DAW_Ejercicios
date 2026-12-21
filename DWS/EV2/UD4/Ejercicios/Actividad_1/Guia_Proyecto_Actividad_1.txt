@@ -1,0 +1,212 @@
+[ GUIA DE CREACION DE PROYECTO ACTIVIDAD 1 ]
+
+- En la terminal, en la carpeta donde se quiere crear:
+	- Opción 1:
+		laravel new ApiBiblioteca
+		[intro]
+		[intro]
+
+		[intro]
+		[intro]
+		claude_code
+
+	- Opción 2:
+	composer create-project laravel/laravel ApiBiblioteca 
+
+- Moverse a la carpeta del nuevo proyecto generado.
+	cd 
+
+- Encender XAMP:
+	Activar Apache
+	Activar MySQL
+
+- En MyAdmin:
+	CREATE DATABASE api_biblioteca;
+
+- En el archivo .env agregar conexión a la base de datos:
+	DB_CONNECTION=mysql
+	DB_HOST=127.0.0.1
+	DB_PORT=3306
+	DB_DATABASE=api_biblioteca
+	DB_USERNAME=root
+	DB_PASSWORD=
+
+- En la terminal para asegurar que no queda ningún residuo:
+	php artisan config:clear
+
+- Genera todo lo correspondiente a un Modelo (Archivo de modelo, factoria, seeder, controlador...)
+	php artisan make:model Libro -a
+
+	Crea lo siguiente:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> LibroController.php
+	|
+	|---> [Models]
+	|-----> Libro.php
+	|
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_libros_table.php
+	|
+	|---> [seeders]
+	|-----> LibroSeeder.php
+	
+- Completar el Modelo:
+	|-> [app]
+	|---> [Models]
+	|-----> Libro.php
+
+	<?php
+		namespace App\Models;
+
+		use Illuminate\Database\Eloquent\Factories\HasFactory;
+		use Illuminate\Database\Eloquent\Model;
+		
+		class Libro extends Model
+		{
+			// Campos que se pueden asignar de forma masiva
+			protected $fillable = [
+			'id',
+			'titulo',
+			'autor',
+			'genero',
+			'aino_publicacion',
+			'isbn',
+			'disponible',
+			'created_at',
+			'update_at'
+			];
+		}
+	?>
+
+- Rellenar la Migración:
+	|-> [database]
+	|---> [migrations]
+	|-----> año_mes_dia_id_create_libros_table.php
+
+	Página de interes: https://laravel.com/php/docs/4.2/schema
+	
+	<?php
+		use Illuminate\Database\Migrations\Migration;
+		use Illuminate\Database\Schema\Blueprint;
+		use Illuminate\Support\Facades\Schema;
+
+		return new class extends Migration
+		{
+			// CREATE TABLE
+			public function up(): void
+			{
+				Schema::create('libros', function (Blueprint $table) {
+					$table->increments('id'); // Clave primaria y autoincremental
+					$table->string('titulo', 150); // Obligatorio
+					$table->string('autor', 100); // Obligatorio
+					$table->string('genero', 50); // Obligatorio
+					$table->unsignedInteger('aino_publicacion', 100); // Obligatorio
+					$table->string('isbn', 20)->unique(); // Unico
+					$table->boolean('disponible')->default(true); // Por defecto TRUE
+					$table->timestamps('created_at'); // Automatico
+					$table->timestamps('update_at'); // Automatico
+				});
+			}
+			
+			// DROP TABLE
+			public function down(): void
+			{
+				Schema::dropIfExists('libros');
+			}
+		};
+	?>
+
+- Realizar la Migracion:
+	php artisan migrate
+	php artisan migrate:refresh
+
+- Completar el Controller:
+	|-> [app]
+	|---> [Http]
+	|-----> [Controllers]
+	|-------> LibroController.php
+	
+	<?php
+		namespace App\Http\Controllers;
+
+		use App\Models\Libro;
+		use App\Http\Requests\StoreLibroRequest;
+		use App\Http\Requests\UpdateLibroRequest;
+
+		class LibroController extends Controller
+		{
+			// SHOW
+			public function index()
+			{
+				
+			}
+
+			// CREATE
+			public function create()
+			{
+				
+			}
+
+			// CREATE
+			public function store(StoreLibroRequest $request)
+			{
+				
+			}
+
+			// SHOW ONE
+			public function show(Libro $libro)
+			{
+				
+			}
+
+			// EDIT
+			public function edit(Libro $libro)
+			{
+				
+			}
+
+			// UPDATE
+			public function update(UpdateLibroRequest $request, Libro $libro)
+			{
+
+			}
+
+			// DELETE
+			public function destroy(Libro $libro)
+			{
+				
+			}
+		}
+	?>
+
+- Activar las rutas de API:
+	php artisan install:api
+
+	Crea lo siguiente:
+	|-> [routes]
+	|---> api.php
+
+	<?php
+		use Illuminate\Http\Request;
+		use Illuminate\Support\Facades\Route;
+
+		use App\Http\Controllers\Api\LibroController;
+
+		// MASCOTAS
+		Route::get('/libros', [LibroController::class, 'index']); // GET http://localhost:8000/api/libros
+
+		Route::get('/libro/{id}', [LibroController::class, 'show']); // GET http://localhost:8000/api/libro/4
+
+		Route::post('/libro', [LibroController::class, 'store']); // POST http://localhost:8000/api/libro
+
+		Route::put('/libro/{id}', [LibroController::class, 'update']); // PUT http://localhost:8000/api/libro/5
+
+		Route::delete('/libro/{id}', [LibroController::class, 'destroy']); // DELETE http://localhost:8000/api/libro/4
+
+	?>
+
+- Poner en marcha el servidor:
+	php artisan serve
